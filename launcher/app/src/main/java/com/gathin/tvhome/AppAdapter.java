@@ -304,6 +304,16 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             Drawable banner = null;
             // uniform_tiles draws the icon, so an app's banner is never loaded. A module card keeps its banner.
             if (!(uniformTiles && card == null)) {
+                java.io.File customDir = ctx.getExternalFilesDir(null);
+            if (customDir != null) {
+                java.io.File custom = new java.io.File(
+                    customDir, "banners/" + pkg + ".png");
+                if (custom.isFile()) {
+                    banner = Drawable.createFromPath(
+                        custom.getAbsolutePath());
+                }
+            }
+            if (banner == null)
                 banner = bundledBanner(appBanners.get(pkg));
                 if (banner == null) banner = iconTiles.contains(pkg) ? iconBanner(ri.loadIcon(pm)) : loadBanner(pm, ri);
             }
